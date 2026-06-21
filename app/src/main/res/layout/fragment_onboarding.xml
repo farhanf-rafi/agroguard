@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.fragments.OnboardingFragment">
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewpager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/indicator_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:padding="@dimen/spacing_24">
+
+        <ImageView
+            android:id="@+id/dot_1"
+            android:layout_width="@dimen/spacing_8"
+            android:layout_height="@dimen/spacing_8"
+            android:layout_margin="@dimen/spacing_4"
+            android:background="@drawable/dot_indicator"
+            android:contentDescription="Indicator 1" />
+
+        <ImageView
+            android:id="@+id/dot_2"
+            android:layout_width="@dimen/spacing_8"
+            android:layout_height="@dimen/spacing_8"
+            android:layout_margin="@dimen/spacing_4"
+            android:background="@drawable/dot_indicator"
+            android:contentDescription="Indicator 2" />
+
+        <ImageView
+            android:id="@+id/dot_3"
+            android:layout_width="@dimen/spacing_8"
+            android:layout_height="@dimen/spacing_8"
+            android:layout_margin="@dimen/spacing_4"
+            android:background="@drawable/dot_indicator"
+            android:contentDescription="Indicator 3" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/button_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:padding="@dimen/spacing_16"
+        android:layout_marginBottom="@dimen/spacing_40">
+
+        <Button
+            android:id="@+id/skip_button"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/button_height"
+            android:layout_weight="1"
+            android:layout_marginEnd="@dimen/spacing_8"
+            android:text="@string/onboarding_skip" />
+
+        <Button
+            android:id="@+id/next_button"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/button_height"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/spacing_8"
+            android:text="@string/onboarding_next" />
+
+    </LinearLayout>
+
+</FrameLayout>
+

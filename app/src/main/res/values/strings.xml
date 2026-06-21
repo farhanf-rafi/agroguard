@@ -1,0 +1,103 @@
+<resources>
+    <string name="app_name">AgroGuard AI</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_tagline">Plant Disease Detection Made Easy</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get Started</string>
+    <string name="onboarding_1_title">Detect Diseases</string>
+    <string name="onboarding_1_desc">Scan or upload leaf images to detect plant diseases in seconds using AI</string>
+    <string name="onboarding_2_title">Expert Insights</string>
+    <string name="onboarding_2_desc">Get detailed information about symptoms, causes, and treatment options</string>
+    <string name="onboarding_3_title">Track Your Garden</string>
+    <string name="onboarding_3_desc">Save your scans and build a history of your plant health</string>
+
+    <!-- Home Dashboard -->
+    <string name="home_welcome">Welcome to AgroGuard AI</string>
+    <string name="home_quick_actions">Quick Actions</string>
+    <string name="home_scan_leaf">Scan Leaf</string>
+    <string name="home_view_history">View History</string>
+    <string name="home_disease_library">Disease Library</string>
+    <string name="home_total_scans">Total Scans</string>
+    <string name="home_latest_result">Latest Result</string>
+    <string name="home_no_scans_yet">No scans yet. Start by scanning a leaf!</string>
+    <string name="home_tip_title">Did you know?</string>
+    <string name="home_tip_text">Regular monitoring helps catch diseases early and save your plants!</string>
+
+    <!-- Scan Page -->
+    <string name="scan_title">Scan Leaf</string>
+    <string name="scan_camera">Take Photo</string>
+    <string name="scan_gallery">From Gallery</string>
+    <string name="scan_analyze">Analyze Image</string>
+    <string name="scan_permission_required">Camera permission is required to take photos</string>
+    <string name="scan_analyzing">Analyzing image...</string>
+    <string name="scan_error">Error analyzing image. Please try again.</string>
+
+    <!-- Analysis Result -->
+    <string name="result_title">Analysis Result</string>
+    <string name="result_disease">Disease Detected</string>
+    <string name="result_confidence">Confidence Level</string>
+    <string name="confidence_format">%1$d%%</string>
+    <string name="result_severity">Severity</string>
+    <string name="result_view_treatment">View Treatment</string>
+    <string name="result_save_scan">Save Scan</string>
+    <string name="result_save_success">Scan saved successfully</string>
+    <string name="result_low">Low</string>
+    <string name="result_medium">Medium</string>
+    <string name="result_high">High</string>
+    <string name="result_critical">Critical</string>
+
+    <!-- Treatment -->
+    <string name="treatment_title">Treatment Plan</string>
+    <string name="treatment_symptoms">Symptoms</string>
+    <string name="treatment_causes">Causes</string>
+    <string name="treatment_treatments">Treatment Options</string>
+    <string name="treatment_prevention">Prevention Tips</string>
+    <string name="treatment_scientific_name">Scientific Name</string>
+
+    <!-- History -->
+    <string name="history_title">Scan History</string>
+    <string name="history_no_scans">No scans yet</string>
+    <string name="history_delete_all">Delete All</string>
+    <string name="history_confirm_delete">Are you sure you want to delete all scans?</string>
+    <string name="history_cancel">Cancel</string>
+    <string name="history_delete">Delete</string>
+
+    <!-- Disease Library -->
+    <string name="library_title">Disease Library</string>
+    <string name="library_search_hint">Search diseases...</string>
+    <string name="library_fungal">Fungal</string>
+    <string name="library_bacterial">Bacterial</string>
+    <string name="library_viral">Viral</string>
+    <string name="library_no_results">No diseases found</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_about">About AgroGuard AI</string>
+    <string name="profile_version">Version 1.0</string>
+    <string name="profile_description">A plant disease detection app to help farmers and gardeners protect their crops</string>
+    <string name="profile_features">Features</string>
+    <string name="profile_feature_1">Offline AI Disease Detection</string>
+    <string name="profile_feature_2">Comprehensive Disease Database</string>
+    <string name="profile_feature_3">Treatment Recommendations</string>
+    <string name="profile_feature_4">Scan History Tracking</string>
+    <string name="profile_dark_mode">Dark Mode</string>
+    <string name="profile_about_us">About Us</string>
+    <string name="profile_about_text">AgroGuard AI is developed to help farmers and gardeners detect plant diseases early and take preventive measures to protect their crops.</string>
+    <string name="profile_share_app">Share App</string>
+    <string name="profile_rate_app">Rate App</string>
+
+    <!-- Common -->
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_save">Save</string>
+    <string name="common_delete">Delete</string>
+    <string name="common_share">Share</string>
+    <string name="common_back">Back</string>
+    <string name="common_loading">Loading...</string>
+    <string name="common_error">Error</string>
+    <string name="common_try_again">Try Again</string>
+</resources>
