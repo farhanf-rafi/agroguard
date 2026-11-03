@@ -1,5 +1,6 @@
 package com.example.agroguardai.ui.fragments
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -11,6 +12,9 @@ import androidx.navigation.fragment.findNavController
 import com.example.agroguardai.R
 import com.example.agroguardai.data.database.AppDatabase
 import com.example.agroguardai.data.database.entity.ScanHistory
+import com.example.agroguardai.data.database.entity.Treatment
+import com.example.agroguardai.data.TreatmentProvider
+import com.example.agroguardai.data.database.entity.TreatmentStep
 import com.example.agroguardai.databinding.FragmentResultBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -19,6 +23,8 @@ import kotlinx.coroutines.withContext
 class ResultFragment : Fragment() {
     private var _binding: FragmentResultBinding? = null
     private val binding get() = _binding!!
+    private var isAlreadySaved = false
+    private var savedHistoryId: Int = -1
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -36,58 +42,111 @@ class ResultFragment : Fragment() {
         val diseaseName = args.getString("diseaseName", "Unknown")
         val scientificName = args.getString("scientificName", "Unknown")
         val confidence = args.getInt("confidence", 0)
-        val severity = args.getString("severity", "Unknown")
+        val category = args.getString("category", "Unknown")
+        val imageUri = args.getString("imageUri")
 
         binding.toolbar.setNavigationOnClickListener {
             findNavController().popBackStack()
         }
 
-        // Display results
         binding.diseaseName.text = diseaseName
         binding.scientificName.text = scientificName
         binding.confidenceText.text = getString(R.string.confidence_format, confidence)
-        binding.severityBadge.text = severity
+        binding.categoryBadge.text = category
 
-        // Color severity badge
-        val severityColor = when (severity) {
-            "Critical" -> R.color.md_theme_light_error
-            "High" -> android.R.color.holo_red_dark
-            "Medium" -> android.R.color.holo_orange_light
+        val categoryColor = when (category) {
+            "Fungal" -> android.R.color.holo_orange_dark
+            "Bacterial" -> android.R.color.holo_blue_dark
+            "Pest" -> android.R.color.holo_red_dark
+            "Healthy" -> android.R.color.holo_green_dark
             else -> R.color.md_theme_light_secondary
         }
-        binding.severityBadge.setBackgroundColor(requireContext().getColor(severityColor))
+        binding.categoryBadge.backgroundTintList = ColorStateList.valueOf(requireContext().getColor(categoryColor))
 
-        // Automatically save the scan to history so the counter updates
-        saveScan(diseaseName, confidence, severity, isAutoSave = true)
+        // Save scan and get ID
+        saveScan(diseaseName, confidence, category, imageUri, isAutoSave = true)
 
         binding.saveButton.setOnClickListener {
-            saveScan(diseaseName, confidence, severity, isAutoSave = false)
+            if (isAlreadySaved) {
+                Toast.makeText(requireContext(), getString(R.string.result_save_success), Toast.LENGTH_SHORT).show()
+            } else {
+                saveScan(diseaseName, confidence, category, imageUri, isAutoSave = false)
+            }
         }
 
         binding.treatmentButton.setOnClickListener {
-            val treatmentBundle = Bundle().apply {
-                putString("diseaseName", diseaseName)
-                putString("scientificName", scientificName)
-                putStringArray("symptoms", args.getStringArray("symptoms"))
-                putStringArray("causes", args.getStringArray("causes"))
-                putStringArray("treatments", args.getStringArray("treatments"))
-                putStringArray("preventionTips", args.getStringArray("preventionTips"))
+            if (savedHistoryId != -1) {
+                startOrOpenTreatment(savedHistoryId, diseaseName)
+            } else {
+                // If not saved yet, save it first
+                lifecycleScope.launch(Dispatchers.IO) {
+                    val db = AppDatabase.getDatabase(requireContext())
+                    val scanHistory = ScanHistory(
+                        diseaseName = diseaseName,
+                        confidence = confidence,
+                        category = category,
+                        imageUri = imageUri
+                    )
+                    val id = db.scanHistoryDao().insertScan(scanHistory)
+                    savedHistoryId = id.toInt()
+                    isAlreadySaved = true
+                    withContext(Dispatchers.Main) {
+                        startOrOpenTreatment(savedHistoryId, diseaseName)
+                    }
+                }
             }
-            findNavController().navigate(R.id.action_result_to_treatment, treatmentBundle)
         }
     }
 
-    private fun saveScan(diseaseName: String, confidence: Int, severity: String, isAutoSave: Boolean) {
+    private fun startOrOpenTreatment(historyId: Int, diseaseName: String) {
+        val db = AppDatabase.getDatabase(requireContext())
+        lifecycleScope.launch(Dispatchers.IO) {
+            val existingTreatment = db.treatmentDao().getTreatmentByHistoryId(historyId)
+            
+            if (existingTreatment == null) {
+                // Create new treatment
+                val treatment = Treatment(
+                    historyId = historyId,
+                    diseaseName = diseaseName,
+                    status = Treatment.STATUS_ONGOING
+                )
+                
+                val plan = TreatmentProvider.getPlanForDisease(diseaseName)
+                val steps = plan.steps.map { template ->
+                    TreatmentStep(
+                        treatmentId = 0, // Will be updated by DAO
+                        title = template.title,
+                        description = template.description
+                    )
+                }
+                
+                db.treatmentDao().insertTreatmentWithSteps(treatment, steps)
+            }
+            
+            withContext(Dispatchers.Main) {
+                val bundle = Bundle().apply {
+                    putInt("historyId", historyId)
+                }
+                findNavController().navigate(R.id.action_result_to_treatment, bundle)
+            }
+        }
+    }
+
+    private fun saveScan(diseaseName: String, confidence: Int, category: String, imageUri: String?, isAutoSave: Boolean) {
+        if (isAlreadySaved && isAutoSave) return
+
         val db = AppDatabase.getDatabase(requireContext())
         val scanHistory = ScanHistory(
             diseaseName = diseaseName,
             confidence = confidence,
-            severity = severity,
-            imageUri = null
+            category = category,
+            imageUri = imageUri
         )
 
         viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
-            db.scanHistoryDao().insertScan(scanHistory)
+            val id = db.scanHistoryDao().insertScan(scanHistory)
+            savedHistoryId = id.toInt()
+            isAlreadySaved = true
             
             if (!isAutoSave) {
                 withContext(Dispatchers.Main) {

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
     app:startDestination="@id/splash_fragment">
 
@@ -51,6 +52,52 @@
         android:id="@+id/result_fragment"
         android:name="com.example.agroguardai.ui.fragments.ResultFragment"
         android:label="Result">
+        <argument
+            android:name="historyId"
+            app:argType="integer"
+            android:defaultValue="-1" />
+        <argument
+            android:name="diseaseName"
+            app:argType="string"
+            android:defaultValue="Unknown" />
+        <argument
+            android:name="scientificName"
+            app:argType="string"
+            android:defaultValue="Unknown" />
+        <argument
+            android:name="confidence"
+            app:argType="integer"
+            android:defaultValue="0" />
+        <argument
+            android:name="category"
+            app:argType="string"
+            android:defaultValue="Unknown" />
+        <argument
+            android:name="imageUri"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="symptoms"
+            app:argType="string[]"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="causes"
+            app:argType="string[]"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="treatments"
+            app:argType="string[]"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="preventionTips"
+            app:argType="string[]"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
         <action
             android:id="@+id/action_result_to_treatment"
             app:destination="@id/treatment_fragment" />
@@ -64,17 +111,42 @@
     <fragment
         android:id="@+id/treatment_fragment"
         android:name="com.example.agroguardai.ui.fragments.TreatmentFragment"
-        android:label="Treatment" />
+        android:label="Treatment">
+        <argument
+            android:name="historyId"
+            app:argType="integer"
+            android:defaultValue="-1" />
+    </fragment>
 
     <fragment
         android:id="@+id/history_fragment"
         android:name="com.example.agroguardai.ui.fragments.HistoryFragment"
-        android:label="History" />
+        android:label="History">
+        <action
+            android:id="@+id/action_history_to_treatment"
+            app:destination="@id/treatment_fragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/library_fragment"
         android:name="com.example.agroguardai.ui.fragments.DiseaseLibraryFragment"
-        android:label="Library" />
+        android:label="Library">
+        <action
+            android:id="@+id/action_library_to_treatment"
+            app:destination="@id/treatment_fragment" />
+        <action
+            android:id="@+id/action_library_to_detail"
+            app:destination="@id/disease_detail_fragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/disease_detail_fragment"
+        android:name="com.example.agroguardai.ui.fragments.DiseaseDetailFragment"
+        android:label="Disease Detail">
+        <argument
+            android:name="diseaseName"
+            app:argType="string" />
+    </fragment>
 
     <fragment
         android:id="@+id/profile_fragment"
@@ -82,4 +154,3 @@
         android:label="Profile" />
 
 </navigation>
-

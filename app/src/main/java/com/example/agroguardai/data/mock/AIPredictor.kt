@@ -29,7 +29,7 @@ object AIPredictor {
             diseaseName = randomDisease.name,
             scientificName = randomDisease.scientificName,
             confidence = confidence,
-            severity = randomDisease.severity,
+            category = randomDisease.category,
             symptoms = randomDisease.symptoms,
             causes = randomDisease.causes,
             treatments = randomDisease.treatments,
@@ -43,4 +43,3 @@ object AIPredictor {
         return analyzeImage()
     }
 }
-

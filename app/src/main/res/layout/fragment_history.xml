@@ -5,25 +5,32 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:background="?attr/colorSurface"
     tools:context=".ui.fragments.HistoryFragment">
 
     <!-- Toolbar -->
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/colorPrimary"
-        android:elevation="@dimen/elevation_4"
-        app:title="@string/history_title"
-        app:titleTextColor="@color/white"
-        app:menu="@menu/history_menu" />
+        android:background="?attr/colorSurface">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:title="@string/history_title"
+            app:titleTextColor="?attr/colorOnSurface"
+            app:menu="@menu/history_menu" />
+
+    </com.google.android.material.appbar.AppBarLayout>
 
     <!-- RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/history_recyclerview"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:padding="@dimen/spacing_16"
+        android:paddingHorizontal="@dimen/spacing_16"
+        android:clipToPadding="false"
         tools:listitem="@layout/item_scan_history" />
 
     <!-- Empty State -->

@@ -6,14 +6,20 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.agroguardai.data.model.PlantDisease
 import com.example.agroguardai.databinding.ItemDiseaseBinding
 
-class DiseaseLibraryAdapter(private val items: List<PlantDisease>) : RecyclerView.Adapter<DiseaseLibraryAdapter.ViewHolder>() {
+class DiseaseLibraryAdapter(
+    private val items: List<PlantDisease>,
+    private val onItemClick: (PlantDisease) -> Unit
+) : RecyclerView.Adapter<DiseaseLibraryAdapter.ViewHolder>() {
 
     inner class ViewHolder(private val binding: ItemDiseaseBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(disease: PlantDisease) {
             binding.diseaseName.text = disease.name
             binding.scientificName.text = disease.scientificName
             binding.categoryBadge.text = disease.category
-            binding.severityBadge.text = "Severity: ${disease.severity}"
+            
+            binding.root.setOnClickListener {
+                onItemClick(disease)
+            }
         }
     }
 
@@ -28,4 +34,3 @@ class DiseaseLibraryAdapter(private val items: List<PlantDisease>) : RecyclerVie
 
     override fun getItemCount(): Int = items.size
 }
-

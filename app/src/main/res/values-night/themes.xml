@@ -21,5 +21,8 @@
         <item name="colorOnBackground">@color/md_theme_dark_onBackground</item>
         <item name="colorSurface">@color/md_theme_dark_surface</item>
         <item name="colorOnSurface">@color/md_theme_dark_onSurface</item>
+        <item name="colorContainer">@color/md_theme_dark_secondaryContainer</item>
+        <item name="colorOnContainer">@color/md_theme_dark_onSecondaryContainer</item>
+        <item name="colorOutlineVariant">#444444</item>
     </style>
 </resources>

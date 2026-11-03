@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card_view"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/spacing_8"
     app:cardElevation="@dimen/elevation_2"
-    app:cardCornerRadius="@dimen/corner_radius_12">
+    app:cardCornerRadius="@dimen/corner_radius_12"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -17,8 +21,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="@dimen/spacing_8">
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/scan_image"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_marginEnd="@dimen/spacing_16"
+                android:scaleType="centerCrop"
+                android:contentDescription="Scan Preview"
+                android:background="@android:color/darker_gray" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -43,6 +55,20 @@
                     android:alpha="0.6"
                     android:layout_marginTop="@dimen/spacing_2" />
 
+                <TextView
+                    android:id="@+id/treatment_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Treatment: ONGOING"
+                    android:textSize="@dimen/text_size_11"
+                    android:textStyle="bold"
+                    android:layout_marginTop="@dimen/spacing_4"
+                    android:paddingHorizontal="@dimen/spacing_8"
+                    android:paddingVertical="@dimen/spacing_2"
+                    android:background="@drawable/severity_badge"
+                    android:backgroundTint="?attr/colorPrimary"
+                    android:textColor="@color/white" />
+
             </LinearLayout>
 
             <LinearLayout
@@ -61,16 +87,16 @@
                     android:textColor="?attr/colorPrimary" />
 
                 <TextView
-                    android:backgroundTint="#BC1717"
-                    android:id="@+id/severity_badge"
+                    android:id="@+id/category_badge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="High"
+                    android:text="Fungal"
                     android:textSize="@dimen/text_size_12"
                     android:textColor="@color/white"
                     android:paddingHorizontal="@dimen/spacing_8"
                     android:paddingVertical="@dimen/spacing_4"
                     android:background="@drawable/severity_badge"
+                    android:backgroundTint="@android:color/holo_orange_dark"
                     android:layout_marginTop="@dimen/spacing_4" />
 
             </LinearLayout>
@@ -81,12 +107,13 @@
             android:id="@+id/delete_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@drawable/ic_launcher_background"
+            android:src="@drawable/ic_history"
             android:contentDescription="Delete"
             android:background="?attr/selectableItemBackground"
-            android:layout_gravity="end" />
+            android:layout_gravity="end"
+            android:layout_marginTop="@dimen/spacing_8"
+            app:tint="@color/md_theme_light_error" />
 
     </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>
-

@@ -7,9 +7,13 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.agroguardai.R
 import com.example.agroguardai.data.database.AppDatabase
+import com.example.agroguardai.data.database.entity.Treatment
+import com.example.agroguardai.data.TreatmentProvider
+import com.example.agroguardai.data.database.entity.TreatmentStep
 import com.example.agroguardai.databinding.FragmentHistoryBinding
 import com.example.agroguardai.ui.adapters.ScanHistoryAdapter
 import kotlinx.coroutines.Dispatchers
@@ -40,9 +44,15 @@ class HistoryFragment : Fragment() {
     }
 
     private fun setupRecyclerView() {
-        adapter = ScanHistoryAdapter(emptyList()) { scan ->
-            deleteScan(scan.id)
-        }
+        adapter = ScanHistoryAdapter(
+            items = emptyList(),
+            onItemClick = { wrapper ->
+                openTreatment(wrapper.scan.id, wrapper.scan.diseaseName)
+            },
+            onDeleteClick = { wrapper ->
+                deleteScan(wrapper.scan.id)
+            }
+        )
         binding.historyRecyclerview.apply {
             layoutManager = LinearLayoutManager(requireContext())
             this.adapter = this@HistoryFragment.adapter
@@ -64,7 +74,7 @@ class HistoryFragment : Fragment() {
     private fun observeScans() {
         val db = AppDatabase.getDatabase(requireContext())
         viewLifecycleOwner.lifecycleScope.launch {
-            db.scanHistoryDao().getAllScans().collectLatest { scansList ->
+            db.scanHistoryDao().getAllScansWithTreatment().collectLatest { scansList ->
                 if (scansList.isEmpty()) {
                     binding.emptyState.visibility = View.VISIBLE
                     binding.historyRecyclerview.visibility = View.GONE
@@ -73,6 +83,40 @@ class HistoryFragment : Fragment() {
                     binding.historyRecyclerview.visibility = View.VISIBLE
                     adapter.updateData(scansList)
                 }
+            }
+        }
+    }
+
+    private fun openTreatment(historyId: Int, diseaseName: String) {
+        val db = AppDatabase.getDatabase(requireContext())
+        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+            val existingTreatment = db.treatmentDao().getTreatmentByHistoryId(historyId)
+            
+            if (existingTreatment == null) {
+                // If opening from history and treatment doesn't exist yet, we create it
+                val treatment = Treatment(
+                    historyId = historyId,
+                    diseaseName = diseaseName,
+                    status = Treatment.STATUS_ONGOING
+                )
+                
+                val plan = TreatmentProvider.getPlanForDisease(diseaseName)
+                val steps = plan.steps.map { template ->
+                    TreatmentStep(
+                        treatmentId = 0,
+                        title = template.title,
+                        description = template.description
+                    )
+                }
+                
+                db.treatmentDao().insertTreatmentWithSteps(treatment, steps)
+            }
+            
+            withContext(Dispatchers.Main) {
+                val bundle = Bundle().apply {
+                    putInt("historyId", historyId)
+                }
+                findNavController().navigate(R.id.action_history_to_treatment, bundle)
             }
         }
     }

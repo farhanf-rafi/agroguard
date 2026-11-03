@@ -49,6 +49,8 @@ class HomeFragment : Fragment() {
             findNavController().navigate(R.id.action_home_to_scan)
         }
 
+
+
         binding.actionHistory.setOnClickListener {
             findNavController().navigate(R.id.action_home_to_history)
         }

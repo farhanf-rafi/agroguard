@@ -69,6 +69,12 @@ dependencies {
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
 
+    // TensorFlow Lite
+    implementation(libs.tensorflow.lite)
+
+    // ONNX Runtime
+    implementation(libs.onnxruntime.android)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

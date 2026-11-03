@@ -1,25 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.fragments.ProfileFragment">
+    android:orientation="vertical"
+    android:background="?attr/colorSurface">
 
-    <LinearLayout
+    <!-- Toolbar -->
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:background="?attr/colorSurface">
 
-        <!-- Toolbar -->
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="?attr/colorPrimary"
-            android:elevation="@dimen/elevation_4"
+            android:layout_height="?attr/actionBarSize"
             app:title="@string/profile_title"
-            app:titleTextColor="@color/white" />
+            app:titleTextColor="?attr/colorOnSurface" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -38,7 +43,7 @@
                 <ImageView
                     android:layout_width="@dimen/icon_size_48"
                     android:layout_height="@dimen/icon_size_48"
-                    android:text="🌾"
+                    android:src="@drawable/ic_launcher_foreground"
                     android:contentDescription="App Icon"
                     android:scaleType="centerInside" />
 
@@ -48,7 +53,8 @@
                     android:text="@string/app_name"
                     android:textSize="@dimen/text_size_24"
                     android:textStyle="bold"
-                    android:layout_marginTop="@dimen/spacing_12" />
+                    android:layout_marginTop="@dimen/spacing_12"
+                    android:textColor="?attr/colorOnSurface" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -56,7 +62,8 @@
                     android:text="@string/profile_version"
                     android:textSize="@dimen/text_size_12"
                     android:alpha="0.6"
-                    android:layout_marginTop="@dimen/spacing_4" />
+                    android:layout_marginTop="@dimen/spacing_4"
+                    android:textColor="?attr/colorOnSurface" />
 
             </LinearLayout>
 
@@ -116,28 +123,28 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="✓ @string/profile_feature_1"
+                        android:text="✓ Offline AI Disease Detection"
                         android:textSize="@dimen/text_size_14"
                         android:layout_marginTop="@dimen/spacing_12" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="✓ @string/profile_feature_2"
+                        android:text="✓ Comprehensive Disease Database"
                         android:textSize="@dimen/text_size_14"
                         android:layout_marginTop="@dimen/spacing_8" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="✓ @string/profile_feature_3"
+                        android:text="✓ Treatment Recommendations"
                         android:textSize="@dimen/text_size_14"
                         android:layout_marginTop="@dimen/spacing_8" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="✓ @string/profile_feature_4"
+                        android:text="✓ Scan History Tracking"
                         android:textSize="@dimen/text_size_14"
                         android:layout_marginTop="@dimen/spacing_8" />
 
@@ -186,6 +193,6 @@
 
         </LinearLayout>
 
-    </LinearLayout>
+    </ScrollView>
 
-</ScrollView>
+</LinearLayout>

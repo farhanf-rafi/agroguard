@@ -1,26 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/colorSurface"
     tools:context=".ui.fragments.ResultFragment">
 
-    <LinearLayout
+    <!-- Modern Toolbar -->
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:background="?attr/colorSurface"
+        app:elevation="0dp">
 
-        <!-- Toolbar -->
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="?attr/colorPrimary"
-            android:elevation="@dimen/elevation_4"
+            android:layout_height="?attr/actionBarSize"
             app:title="@string/result_title"
-            app:titleTextColor="@color/white"
-            app:navigationIcon="@drawable/ic_launcher_background" />
+            app:titleTextColor="?attr/colorOnSurface"
+            app:navigationIcon="?attr/homeAsUpIndicator"
+            app:navigationIconTint="?attr/colorOnSurface" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -72,7 +81,7 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Confidence and Severity -->
+            <!-- Confidence and Category -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -133,15 +142,15 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/result_severity"
+                            android:text="@string/result_category"
                             android:textSize="@dimen/text_size_12"
                             android:alpha="0.7" />
 
                         <TextView
-                            android:id="@+id/severity_badge"
+                            android:id="@+id/category_badge"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="High"
+                            android:text="Fungal"
                             android:textSize="@dimen/text_size_14"
                             android:textStyle="bold"
                             android:layout_marginTop="@dimen/spacing_8"
@@ -184,6 +193,6 @@
 
         </LinearLayout>
 
-    </LinearLayout>
+    </ScrollView>
 
-</ScrollView>
+</LinearLayout>

@@ -41,14 +41,10 @@
     <string name="result_disease">Disease Detected</string>
     <string name="result_confidence">Confidence Level</string>
     <string name="confidence_format">%1$d%%</string>
-    <string name="result_severity">Severity</string>
+    <string name="result_category">Cause Type</string>
     <string name="result_view_treatment">View Treatment</string>
     <string name="result_save_scan">Save Scan</string>
     <string name="result_save_success">Scan saved successfully</string>
-    <string name="result_low">Low</string>
-    <string name="result_medium">Medium</string>
-    <string name="result_high">High</string>
-    <string name="result_critical">Critical</string>
 
     <!-- Treatment -->
     <string name="treatment_title">Treatment Plan</string>
@@ -57,6 +53,14 @@
     <string name="treatment_treatments">Treatment Options</string>
     <string name="treatment_prevention">Prevention Tips</string>
     <string name="treatment_scientific_name">Scientific Name</string>
+    <string name="treatment_ongoing">Treatment Ongoing</string>
+    <string name="treatment_completed">Treatment Completed</string>
+    <string name="treatment_not_started">Treatment Not Started</string>
+    <string name="treatment_confirm_complete">Are you sure you want to mark this treatment as completed? All pending reminders will be cancelled.</string>
+    <string name="treatment_step_completed">Step Completed</string>
+    <string name="treatment_step_pending">Pending</string>
+    <string name="treatment_healthy_desc">No disease treatment is required.\n\nRecommended:\n- Continue regular monitoring\n- Maintain proper plant care\n- Check periodically for symptoms</string>
+    <string name="treatment_unavailable">Treatment information is currently unavailable.</string>
 
     <!-- History -->
     <string name="history_title">Scan History</string>

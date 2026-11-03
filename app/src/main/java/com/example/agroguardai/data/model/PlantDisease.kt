@@ -8,18 +8,16 @@ data class PlantDisease(
     val symptoms: List<String>,
     val causes: List<String>,
     val treatments: List<String>,
-    val preventionTips: List<String>,
-    val severity: String // "Low", "Medium", "High", "Critical"
+    val preventionTips: List<String>
 )
 
 data class AnalysisResult(
     val diseaseName: String,
     val scientificName: String,
     val confidence: Int, // 0-100
-    val severity: String,
+    val category: String,
     val symptoms: List<String>,
     val causes: List<String>,
     val treatments: List<String>,
     val preventionTips: List<String>
 )
-

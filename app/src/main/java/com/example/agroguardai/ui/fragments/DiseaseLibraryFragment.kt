@@ -6,7 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.agroguardai.R
 import com.example.agroguardai.data.mock.DiseaseDatabase
 import com.example.agroguardai.databinding.FragmentLibraryBinding
 import com.example.agroguardai.ui.adapters.DiseaseLibraryAdapter
@@ -44,18 +46,29 @@ class DiseaseLibraryFragment : Fragment() {
             } else {
                 binding.emptyState.visibility = View.GONE
                 binding.libraryRecyclerview.visibility = View.VISIBLE
-                adapter = DiseaseLibraryAdapter(filtered)
+                adapter = DiseaseLibraryAdapter(filtered) { disease ->
+                    navigateToDetail(disease)
+                }
                 binding.libraryRecyclerview.adapter = adapter
             }
         }
     }
 
     private fun setupRecyclerView(diseases: List<com.example.agroguardai.data.model.PlantDisease>) {
-        adapter = DiseaseLibraryAdapter(diseases)
+        adapter = DiseaseLibraryAdapter(diseases) { disease ->
+            navigateToDetail(disease)
+        }
         binding.libraryRecyclerview.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = this@DiseaseLibraryFragment.adapter
         }
+    }
+
+    private fun navigateToDetail(disease: com.example.agroguardai.data.model.PlantDisease) {
+        val bundle = Bundle().apply {
+            putString("diseaseName", disease.name)
+        }
+        findNavController().navigate(R.id.action_library_to_detail, bundle)
     }
 
     override fun onDestroyView() {
@@ -63,4 +76,3 @@ class DiseaseLibraryFragment : Fragment() {
         _binding = null
     }
 }
-

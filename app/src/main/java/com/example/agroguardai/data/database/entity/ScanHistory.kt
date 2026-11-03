@@ -9,8 +9,7 @@ data class ScanHistory(
     val id: Int = 0,
     val diseaseName: String,
     val confidence: Int,
-    val severity: String,
+    val category: String,
     val imageUri: String?,
     val timestamp: Long = System.currentTimeMillis()
 )
-
