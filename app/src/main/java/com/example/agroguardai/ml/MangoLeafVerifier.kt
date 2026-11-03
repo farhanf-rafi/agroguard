@@ -46,7 +46,6 @@ class MangoLeafVerifier(private val context: Context) : AutoCloseable {
             }
             
             session = env.createSession(modelFile.absolutePath)
-
             // Load labels
             labels = context.assets.open(LABEL_FILE_NAME).bufferedReader().useLines { it.toList() }
             if (labels.size < 16) {
